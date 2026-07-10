@@ -1,0 +1,11 @@
+node_modules/
+app/node_modules/
+app/db/leasefund.db
+app/uploads/
+web/node_modules/
+reports/
+report_html.html
+report_json.json
+report_md.md
+*.log
+.DS_Store

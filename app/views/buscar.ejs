@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+
+<h1>Resultado da busca</h1>
+
+<!--
+  VULNERABILIDADE PROPOSITAL #2 — XSS refletido.
+  Esta view usa a tag de saída SEM escape do EJS (em vez da tag com escape)
+  para refletir o termo buscado diretamente no HTML, sem sanitização.
+  Payload de exemplo: um script simples de teste em tag &lt;script&gt;.
+-->
+<p>Você buscou por: <%- termo %></p>
+
+<ul>
+  <% contratos.forEach(c => { %>
+    <li><a href="/contrato/<%= c.id %>"><%= c.descricao %></a></li>
+  <% }) %>
+</ul>
+
+<p><a href="/contratos">&larr; Voltar</a></p>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+
+<h1>Enviar documento</h1>
+<% if (mensagem) { %><p class="ok"><%= mensagem %></p><% } %>
+
+<form method="POST" action="/upload" enctype="multipart/form-data">
+  <input type="file" name="documento" required>
+  <button type="submit">Enviar</button>
+</form>
+
+<p><a href="/contratos">&larr; Voltar</a></p>
+
+<%- include('partials/foot') %>

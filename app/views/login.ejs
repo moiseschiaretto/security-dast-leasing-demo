@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+
+<h1>Entrar</h1>
+<% if (erro) { %>
+  <p class="erro"><%= erro %></p>
+<% } %>
+<form method="POST" action="/login">
+  <label>Email<br><input type="text" name="email" required></label><br><br>
+  <label>Senha<br><input type="password" name="senha" required></label><br><br>
+  <button type="submit">Entrar</button>
+</form>
+
+<p class="hint">
+  Clientes de demonstração: ana@leasefund-demo.local / 123456
+</p>
+
+<%- include('partials/foot') %>

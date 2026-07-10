@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAST Scan Console</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>DAST Scan Console</h1>
+    <p class="subtitle">Diagnóstico automatizado de vulnerabilidades — security-dast-leasing-demo</p>
+    <button id="btn-encerrar" class="btn-encerrar">Encerrar Sessão</button>
+  </header>
+
+  <main class="layout">
+    <!-- ============================================================ -->
+    <!-- FORMULÁRIO — grupos 1, 2 e 3                                   -->
+    <!-- ============================================================ -->
+    <section class="panel form-panel">
+      <form id="scan-form" novalidate>
+
+        <fieldset class="group" data-group="alvo">
+          <legend>1. Alvo do teste</legend>
+
+          <label class="radio-row">
+            <input type="radio" name="alvoTipo" value="manual">
+            Informar URL manualmente
+          </label>
+          <div class="field-indent">
+            <input type="text" name="url" placeholder="https://exemplo.com" disabled>
+            <span class="field-error" data-error-for="url"></span>
+          </div>
+
+          <label class="radio-row">
+            <input type="radio" name="alvoTipo" value="demo" checked>
+            <span>Usar URL padrão do projeto demo <span class="no-wrap">(<code>http://localhost:3000</code>)</span></span>
+          </label>
+          <span class="field-error" data-error-for="alvoTipo"></span>
+        </fieldset>
+
+        <fieldset class="group" data-group="auth">
+          <legend>2. Autenticação</legend>
+
+          <label class="radio-row">
+            <input type="radio" name="authTipo" value="login">
+            Sistema exige login
+          </label>
+          <div class="field-indent field-row">
+            <div>
+              <input type="text" name="usuario" placeholder="Usuário" disabled>
+              <span class="field-error" data-error-for="usuario"></span>
+            </div>
+            <div>
+              <input type="password" name="senha" placeholder="Senha" disabled>
+              <span class="field-error" data-error-for="senha"></span>
+            </div>
+          </div>
+
+          <label class="radio-row">
+            <input type="radio" name="authTipo" value="sem" checked>
+            Sem autenticação
+          </label>
+          <span class="field-error" data-error-for="authTipo"></span>
+        </fieldset>
+
+        <fieldset class="group" data-group="confirmacao">
+          <legend>3. Confirmação</legend>
+          <label class="checkbox-row">
+            <input type="checkbox" name="autorizado">
+            Confirmo que tenho autorização para testar este alvo <span class="required">*</span>
+          </label>
+          <span class="field-error" data-error-for="autorizado"></span>
+        </fieldset>
+
+        <button type="submit" id="btn-executar" disabled>Executar Diagnóstico</button>
+      </form>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- COLUNA DIREITA — CONSOLE (topo) + RESULTADO (embaixo dele)     -->
+    <!-- ============================================================ -->
+    <div class="coluna-direita">
+      <section class="panel console-panel">
+        <h2>Console de execução (tempo real)</h2>
+        <pre id="console-output" aria-live="polite">Aguardando início do diagnóstico...</pre>
+      </section>
+
+      <section class="panel">
+        <div id="resultado" class="resultado hidden">
+          <p class="resultado-titulo">✔ Diagnóstico concluído</p>
+          <p id="resultado-resumo"></p>
+          <div class="downloads">
+            <a href="/reports/report.html" target="_blank" class="btn-download">Baixar Relatório HTML</a>
+            <a href="/reports/allure-results" target="_blank" class="btn-download">Ver resultados Allure</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+
+<h1>Detalhe do contrato #<%= contrato.id %></h1>
+<p><strong>Descrição:</strong> <%= contrato.descricao %></p>
+<p><strong>Valor mensal:</strong> R$ <%= contrato.valor_mensal.toFixed(2) %></p>
+<p><strong>Status:</strong> <%= contrato.status %></p>
+<p><a href="/contratos">&larr; Voltar</a></p>
+
+<%- include('partials/foot') %>

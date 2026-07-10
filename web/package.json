@@ -1,0 +1,13 @@
+{
+  "name": "dast-scan-console",
+  "version": "1.0.0",
+  "description": "Interface web (DAST Scan Console) para configurar e disparar o diagnóstico de vulnerabilidades do projeto security-dast-leasing-demo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

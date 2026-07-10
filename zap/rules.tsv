@@ -1,0 +1,7 @@
+# Arquivo de regras do ZAP baseline scan.
+# Formato: <ID da regra>	<ação: IGNORE|WARN|FAIL>	<comentário>
+#
+# Vazio de propósito: queremos que o ZAP reporte TODOS os alertas encontrados
+# nesta aplicação intencionalmente vulnerável, sem suprimir nada.
+# Este arquivo existe como ponto de extensão caso, no futuro, algum alerta
+# de baixo risco e falso-positivo precise ser explicitamente ignorado.

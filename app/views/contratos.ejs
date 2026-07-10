@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+
+<h1>Meus contratos</h1>
+<p>Olá, <%= cliente.nome %> — <a href="/logout">sair</a></p>
+
+<form method="GET" action="/buscar">
+  <input type="text" name="termo" placeholder="Buscar contrato...">
+  <button type="submit">Buscar</button>
+</form>
+
+<ul>
+  <% contratos.forEach(c => { %>
+    <li>
+      <a href="/contrato/<%= c.id %>"><%= c.descricao %></a>
+      — R$ <%= c.valor_mensal.toFixed(2) %>/mês — <%= c.status %>
+    </li>
+  <% }) %>
+</ul>
+
+<p><a href="/upload">Enviar documento</a></p>
+
+<%- include('partials/foot') %>
