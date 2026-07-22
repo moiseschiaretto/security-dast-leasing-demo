@@ -190,6 +190,7 @@ Resumo com contagem de vulnerabilidades e acesso aos relatórios, sem sair da me
 
 **5. Relatório HTML**
 ![Relatório HTML](docs/screenshots/05-relatorio-html.png)
+
 Resumo por cenário com severidade e status — gerado pelo próprio projeto mesmo sem o ZAP/Docker disponível.
 
 **6. Resultados Allure**
